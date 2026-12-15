@@ -1,0 +1,30 @@
+# 小红书排版 (xhs)
+
+小红书排版的静态网站，发布在 https://xhs.zenmind.club 。
+
+把一整篇文字排成小红书多图：选一张纸，贴进文章，自动分页，一次下载全部图片。从 card 的「小红书版」单独拆出来，纸张换成「写信 Letter」（letter.zenmind.club）的整套纸。
+
+没有构建步骤，Cloudflare Pages 直接发布仓库根目录的静态文件。所有文件要放在一起。
+
+- 视觉与排版规矩：`DESIGN.md`
+- 使用说明：`guide.html`（页面顶栏「使用说明」）
+- 文章只存在浏览器的 localStorage 里（键名 `xhs.v1`），不上传。
+
+## 文件
+
+| 文件 | 作用 |
+| --- | --- |
+| `index.html` | 界面、分页、封面、下载、Markdown 导入导出 |
+| `paper.js` | 纸张：预设、纸色、墨色、线格，把 letter 的纸画到 canvas 上 |
+| `textures.js` | 纸张材质纹理（程序生成，来自 letter） |
+| `decor.js` | 纸面装饰和纸张版式（航空信纸、明信片、笔记本、节日纸，来自 letter） |
+| `md.js` | Markdown 解析、换行（避头尾）、稿纸一字一格 |
+| `guide.html` | 使用说明 |
+| `fonts/` | 字体：card 小红书版的 9 个 + letter 多出来的 10 个 |
+| `_headers` | Cloudflare Pages 缓存设置 |
+
+## 字体授权
+
+思源宋体 / 思源黑体、霞鹜文楷、霞鹜漫黑、站酷快乐 / 站酷小薇、昭源甜圆、龙藏体、马善政毛笔楷书、志莽行书、Caveat、Lora、Crimson Text、Anonymous Pro、EB Garamond、Playfair Display、悠哉字体、小赖字体均为 SIL Open Font License；Special Elite 为 Apache License 2.0。授权文本见 `fonts/`。
+
+部署：推送到 `main` 后 Cloudflare Pages 自动发布。

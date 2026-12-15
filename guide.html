@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>使用说明 · 小红书排版 xhs</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='4' width='44' height='56' rx='6' fill='%23f6f0e1' stroke='%238b3a2e' stroke-width='4'/%3E%3Cpath d='M19 22h26M19 32h26M19 42h16' stroke='%238b3a2e' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"X WenKai";src:url(fonts/LXGWWenKai.woff2) format("woff2");font-display:swap}
+:root{
+  --paper:#f5f0e6;--card:#fffdf8;--ink:#24211d;--soft:#5b5850;--faint:#8b877e;--line:#e6ddcb;--line2:#d9cdb5;
+  --acc:#8b3a2e;--acc-soft:#f5e8e4;--navy:#2b4c8c;
+  --hand:"X WenKai","Kaiti SC","STKaiti",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.85 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(120,90,40,.05) 1px,transparent 1.2px);background-size:5px 5px}
+a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(139,58,46,.25)}
+a:hover{border-color:var(--acc)}
+kbd{display:inline-block;min-width:1.6em;padding:0 .45em;margin:0 .1em;font:600 12.5px/1.75 var(--sans);text-align:center;color:var(--ink);
+  background:#fff;border:1px solid var(--line2);border-bottom-width:2.5px;border-radius:6px;vertical-align:1px;white-space:nowrap}
+code{font:13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1eadb;border:1px solid #e7dcc5;border-radius:5px;padding:.15em .4em;color:#7a3b2a}
+pre{font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;background:#fbf7ee;border:1px solid var(--line);border-radius:12px;padding:14px 18px;overflow:auto;color:#3c3a35}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:200px 1fr;gap:56px}
+nav.toc{position:sticky;top:28px;align-self:start;padding-top:36px;font-size:13.5px}
+nav.toc .tt{font:600 12px/1 var(--sans);letter-spacing:.14em;color:var(--faint);margin-bottom:14px}
+nav.toc a{display:block;border:0;color:var(--soft);padding:5px 0 5px 12px;border-left:2px solid transparent;line-height:1.45}
+nav.toc a:hover{color:var(--ink)}
+nav.toc a.on{color:var(--acc);border-left-color:var(--acc)}
+nav.toc .back{margin-top:22px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);background:var(--card);font-weight:600}
+main{min-width:0;padding-bottom:90px}
+
+.hero{position:relative;margin:36px 0 10px;padding:46px 48px 40px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  box-shadow:0 1px 0 #fff inset,0 18px 50px -28px rgba(60,40,10,.35)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 35px,rgba(139,58,46,.08) 35px 36px);mask-image:linear-gradient(90deg,transparent,#000 40%,#000);-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,#000)}
+.hero>*{position:relative}
+.stack{position:absolute;right:46px;top:40px;width:120px;height:150px}
+.stack i{position:absolute;inset:0;border-radius:8px;border:1px solid #e2d6bf;background:#fbf6ea;box-shadow:0 6px 18px -8px rgba(60,40,10,.3)}
+.stack i:nth-child(1){transform:rotate(-9deg) translate(-14px,6px);background:#f6e9e4}
+.stack i:nth-child(2){transform:rotate(5deg) translate(10px,2px);background:#eef1e8}
+.stack i:nth-child(3){background:#fbf6ea repeating-linear-gradient(to bottom,transparent 0 17px,rgba(43,76,140,.18) 17px 18px);display:grid;place-items:center;font:400 22px/1.3 var(--hand);color:var(--navy);text-align:center}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.22em;color:var(--acc)}
+h1{font:400 46px/1.25 var(--hand);margin:14px 0 12px;letter-spacing:.02em}
+h1 small{display:block;font:500 16px/1.6 var(--sans);color:var(--soft);letter-spacing:0;margin-top:8px;max-width:30em}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:12px;border:1px solid var(--acc);background:var(--acc);color:#fff;font:600 14.5px/1 var(--sans)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{background:#fff}
+
+section{padding-top:58px}
+h2{font:400 30px/1.3 var(--hand);margin:0 0 6px;display:flex;align-items:baseline;gap:14px}
+h2 .no{font:600 13px/1 var(--sans);color:var(--acc);letter-spacing:.1em}
+h3{font:700 16px/1.5 var(--sans);margin:26px 0 6px}
+.lead{color:var(--soft);margin:0 0 24px;max-width:46em}
+.steps{counter-reset:s;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:14px 18px 14px 58px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:15px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font:700 13px/26px var(--sans);text-align:center}
+.steps b{font-weight:700}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+th,td{text-align:left;padding:10px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--faint);font-size:12.5px;letter-spacing:.06em;background:#fbf7ee}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cards div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.cards b{display:block;font:400 19px/1.4 var(--hand);margin-bottom:4px}
+.cards p{margin:0;color:var(--soft);font-size:14px;line-height:1.7}
+.note{margin:18px 0 0;padding:12px 16px;border-left:3px solid var(--acc);background:var(--acc-soft);border-radius:0 12px 12px 0;color:#5a2b23;font-size:14.5px}
+.foot{margin-top:70px;padding-top:24px;border-top:1px solid var(--line);color:var(--faint);font-size:13px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;gap:0}nav.toc{display:none}.hero{padding:34px 24px}.stack{display:none}h1{font-size:36px}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="tt">目录</div>
+  <a href="#start">一分钟上手</a>
+  <a href="#write">正文写法</a>
+  <a href="#cover">封面</a>
+  <a href="#paper">纸张</a>
+  <a href="#font">字与墨</a>
+  <a href="#layout">尺寸与版式</a>
+  <a href="#export">下载图片</a>
+  <a href="#md">导入 / 导出 Markdown</a>
+  <a href="#keys">快捷键</a>
+  <a href="#faq">常见问题</a>
+  <a class="back" href="./">← 回到排版</a>
+</nav>
+<main>
+  <div class="hero">
+    <div class="stack"><i></i><i></i><i>小红书<br>多图</i></div>
+    <div class="eyebrow">XHS · 使用说明</div>
+    <h1>小红书排版<small>把一整篇文字排成小红书多图：选一张纸，贴进文章，自动分页，一次下载全部图片。纸张和「写信 Letter」是同一套。</small></h1>
+    <div class="cta"><a class="btn" href="./">开始排版</a><a class="btn ghost" href="#md">Markdown 格式说明</a></div>
+  </div>
+
+  <section id="start">
+    <h2><span class="no">01</span>一分钟上手</h2>
+    <p class="lead">整个页面分三栏：左边选纸和字，中间是生成的图，右边写文章。改任何地方，中间的图都会马上重排。</p>
+    <ol class="steps">
+      <li><b>写封面标题</b>：右栏最上面。标题会自动居中、按长度断行，太长会略缩小字号。</li>
+      <li><b>贴正文</b>：整篇文章贴进「正文」框，按字号、行距和页边距<b>自动分页</b>，句子尽量在句号处换页，小标题不会孤零零落在页底。</li>
+      <li><b>选纸</b>：左栏「纸张」点一款，或分别换纸色、材质、线格、装饰。</li>
+      <li><b>下载</b>：右上角「下载全部（zip）」一次拿到所有图；手机上用「逐张下载」，或点开某张后长按保存。</li>
+    </ol>
+    <p class="note">文字、图片都只在你的浏览器里处理，不会上传。写到一半关掉页面也没关系，内容自动存在这台设备的浏览器里。</p>
+  </section>
+
+  <section id="write">
+    <h2><span class="no">02</span>正文写法</h2>
+    <p class="lead">用简单的 Markdown 排版。空一行就是新的一段。</p>
+    <table>
+      <tr><th>写法</th><th>效果</th><th>快捷键（选中文字后按）</th></tr>
+      <tr><td><code># 标题</code> <code>## 小标题</code> <code>### 三级</code></td><td>加粗放大的标题（# 后要空一格）</td><td></td></tr>
+      <tr><td><code>**粗体**</code></td><td><b>粗体</b></td><td><kbd>Ctrl</kbd>+<kbd>B</kbd></td></tr>
+      <tr><td><code>*斜体*</code></td><td><i>斜体</i></td><td><kbd>Ctrl</kbd>+<kbd>I</kbd></td></tr>
+      <tr><td><code>&lt;u&gt;下划线&lt;/u&gt;</code></td><td><u>下划线</u></td><td><kbd>Ctrl</kbd>+<kbd>U</kbd></td></tr>
+      <tr><td><code>~~删除线~~</code></td><td><s>删除线</s></td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td></tr>
+      <tr><td><code>==高亮==</code></td><td><span style="background:rgba(240,200,60,.38)">荧光笔高亮</span></td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd></td></tr>
+      <tr><td><code>- 项目</code> / <code>1. 项目</code></td><td>无序 / 有序列表</td><td></td></tr>
+      <tr><td><code>&gt; 引用</code> 或 <code>| 引用</code></td><td>左边带竖线的引用，颜色淡一点</td><td></td></tr>
+    </table>
+    <p class="note">再按一次同样的快捷键就取消。Mac 上把 <kbd>Ctrl</kbd> 换成 <kbd>⌘</kbd>。</p>
+  </section>
+
+  <section id="cover">
+    <h2><span class="no">03</span>封面</h2>
+    <p class="lead">第一张图永远是封面，由右栏上面三项决定。</p>
+    <div class="cards">
+      <div><b>封面标题</b><p>可以写多行；每行都可以用 Markdown，比如 <code>**重点**</code> 加粗、<code>## 小一号</code>、<code>&gt; 一行小字</code>。</p></div>
+      <div><b>标题下方提示</b><p>默认「全文向右滑 👉」，留空就不显示。电脑上画不出彩色 emoji 时会自动换成一个手绘箭头。</p></div>
+      <div><b>副标题 / 署名</b><p>显示在封面底部，前后加一道短线，比如「— @你的名字 —」。</p></div>
+    </div>
+  </section>
+
+  <section id="paper">
+    <h2><span class="no">04</span>纸张</h2>
+    <p class="lead">和「写信 Letter」同一套纸：<b>纸 = 纸色 × 材质 × 线格</b>，再加装饰。点一款预设会同时设好这几项，之后可以单独改。</p>
+    <h3>预设（31 款）</h3>
+    <p>日常：青瓷、素白、米色信笺、红线信笺、宣纸、素蓝、素绿、暖灰、米白、胭脂、亚麻、再生纸、牛皮纸、羊皮纸、夜色、航空信纸、明信片、笔记本、葱皮打字纸、直纹信纸、毛边手工纸、洒金红笺、和纸、灰粉、雾蓝。<br>节日与派对：新春红笺、圣诞夜、中秋月夜、生日派对、情人节、新年烟花（纸上自带图案，选中时会清掉装饰）。</p>
+    <div class="cards">
+      <div><b>纸色</b><p>18 种常用纸色，最后一个彩色圆点可以自选任意颜色。</p></div>
+      <div><b>材质</b><p>素纸、棉浆纸、宣纸、牛皮纸、羊皮纸、亚麻布纹、再生纸、做旧、直纹纸、毛边手工纸、洒金、雪点、星点、彩纸屑、和纸——全部是程序画的纹理。牛皮纸、羊皮纸是手撕边，毛边手工纸是毛边。</p></div>
+      <div><b>线格</b><p>无、横线、红线、方格、点阵、稿纸。选了线格后，<b>每一行字都会落在线格上</b>：段落之间空一整行，标题占整行。</p></div>
+      <div><b>稿纸</b><p>每个字占一个正方形格子（标题和正文一样大，只是加粗），像真的作文稿纸。</p></div>
+      <div><b>装饰</b><p>草木、百合、梅花、竹影、银杏、祥云、小动物、五个城市地标、大海、山脉、穆夏等。大海、山脉和地标是页底一条，会自动给正文让出位置。</p></div>
+      <div><b>墨色随纸</b><p>换成深色纸（夜色、中秋月夜……）时，深色的字会自动换成浅色。</p></div>
+    </div>
+    <p class="note">明信片是横版的：在竖图尺寸下选它，会自动切到 4:3 横图，字只写在左半边。封面上不画横线和稿纸格，只保留方格和点阵，免得大标题压在线上。</p>
+  </section>
+
+  <section id="font">
+    <h2><span class="no">05</span>字与墨</h2>
+    <p class="lead">19 款字体全部随网站一起提供，不需要你电脑上装。第一次切换某款字体要下载一两秒。</p>
+    <table>
+      <tr><th>分组</th><th>字体</th></tr>
+      <tr><td>手写</td><td>钢笔行书（龙藏体 + Caveat）、工整钢笔（悠哉 + Caveat）、圆润手写（小赖）、毛笔楷书（马善政）、行书（志莽行书）、Caveat 手写</td></tr>
+      <tr><td>中文</td><td>思源宋体、思源黑体、霞鹜文楷、站酷快乐体、站酷小薇体、昭源甜圆、霞鹜漫黑</td></tr>
+      <tr><td>英文</td><td>Lora、Crimson、EB Garamond、Playfair、Anonymous 等宽、Special Elite 打字机（中文部分配思源宋体）</td></tr>
+    </table>
+    <p>墨色：「随纸」会按纸的深浅自动选海军蓝或月白；也可以选海军蓝、墨黑、褐、绛红、松绿、黛紫、月白，或者自选颜色。页码、引用竖线、封面提示用的是墨色的浅一档。</p>
+  </section>
+
+  <section id="layout">
+    <h2><span class="no">06</span>尺寸与版式</h2>
+    <table>
+      <tr><th>尺寸</th><th>导出像素</th><th>适合</th></tr>
+      <tr><td>竖版 3:4</td><td>1080 × 1440</td><td>小红书笔记和封面（推荐）</td></tr>
+      <tr><td>方形 1:1</td><td>1080 × 1080</td><td>方图</td></tr>
+      <tr><td>横版 4:3</td><td>1440 × 1080</td><td>横图、明信片</td></tr>
+      <tr><td>故事 9:16 / 宽屏 16:9</td><td>1080 × 1920 / 1920 × 1080</td><td>视频封面</td></tr>
+      <tr><td>A4、A5、Letter（含横版）</td><td>纸张尺寸的 2 倍</td><td>打印、和写信 Letter 一样的比例</td></tr>
+    </table>
+    <p>正文字号、封面标题字号、行距、页边距都按 1080 宽来标，换大尺寸时会按比例放大。「恢复默认」只重置这四项，不动纸和字。</p>
+  </section>
+
+  <section id="export">
+    <h2><span class="no">07</span>下载图片</h2>
+    <div class="cards">
+      <div><b>下载全部（zip）</b><p>所有图打成一个 zip，文件名 <code>xhs-01-cover.png</code>、<code>xhs-02.png</code>……按发布顺序排好。</p></div>
+      <div><b>逐张下载</b><p>一张一张存，适合打不开 zip 的手机。浏览器可能会问一次「允许下载多个文件」。</p></div>
+      <div><b>放大查看</b><p>点任意一张放大，<kbd>←</kbd> <kbd>→</kbd> 翻页，<kbd>Esc</kbd> 关闭。iPhone 上长按放大的图可以直接存到相册。</p></div>
+    </div>
+  </section>
+
+  <section id="md">
+    <h2><span class="no">08</span>导入 / 导出 Markdown</h2>
+    <p class="lead">写好的文章可以存成 <code>.md</code> 文件，放进 Obsidian、Typora 或网盘；下次导入接着改，<b>纸张、字体、尺寸也会一起恢复</b>。</p>
+    <ol class="steps">
+      <li><b>导出</b>：顶栏或右栏的「导出 Markdown」，或按 <kbd>Ctrl</kbd>+<kbd>S</kbd>。文件名是「封面标题 日期.md」。</li>
+      <li><b>导入</b>：「导入 Markdown」选文件，按 <kbd>Ctrl</kbd>+<kbd>O</kbd>，或直接把 <code>.md</code> 文件拖进页面。导入会替换当前内容；提示条上有「撤销」可以退回去。</li>
+    </ol>
+    <h3>文件格式</h3>
+    <pre>---
+title: |-
+  把文字变成
+  **小红书多图**
+swipe: "全文向右滑 👉"
+author: "@你的名字"
+xhs: {"paper":"cream","font":"longcang","format":"p34", …}
+---
+
+# 正文第一个小标题
+正文……</pre>
+    <p>最上面两行 <code>---</code> 之间是封面信息（title 封面标题、swipe 标题下方提示、author 署名）和 xhs 样式设置，下面是正文。</p>
+    <p class="note">导入别处写的普通 Markdown 也可以：没有上面那段时，第一行 <code># 标题</code> 会当作封面标题，其余都是正文；没有 # 标题时，全部当作正文，封面不变。</p>
+  </section>
+
+  <section id="keys">
+    <h2><span class="no">09</span>快捷键</h2>
+    <table>
+      <tr><th>按键</th><th>作用</th></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>导出 Markdown</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>导入 Markdown</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd></td><td>粗体 / 斜体 / 下划线</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> / <kbd>H</kbd></td><td>删除线 / 高亮</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>Esc</kbd></td><td>放大查看时翻页、关闭</td></tr>
+    </table>
+  </section>
+
+  <section id="faq">
+    <h2><span class="no">10</span>常见问题</h2>
+    <h3>图片太多了怎么办？</h3>
+    <p>小红书一篇笔记的图片数量有上限。可以调小字号、行距或页边距，或者把文章拆成两篇。</p>
+    <h3>换了字体，图上还是旧字体？</h3>
+    <p>字体文件第一次要下载，稍等一两秒会自动重画。下载图片前也会先等字体加载完。</p>
+    <h3>内容存在哪里？</h3>
+    <p>存在这个浏览器的本地存储里（换浏览器或清理网站数据就没了）。重要的文章记得「导出 Markdown」留一份。</p>
+    <h3>和 card 里的小红书版有什么不同？</h3>
+    <p>排版、分页、封面、下载方式都沿用 card 的小红书版；纸张换成「写信 Letter」的整套纸，字体加上了 Letter 多出来的几款，新增 Markdown 导入导出和这份说明。</p>
+    <div class="foot">小红书排版 xhs · V1.0 · 字体均为开源授权（SIL OFL / Apache 2.0），授权文本见 <code>fonts/</code>。</div>
+  </section>
+</main>
+</div>
+<script>
+(function(){
+  var mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
+  if(mac)[].forEach.call(document.querySelectorAll('kbd'),function(k){if(k.textContent==='Ctrl')k.textContent='⌘';});
+  var links=[].slice.call(document.querySelectorAll('#toc a[href^="#"]')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function spy(){var y=scrollY+120,on=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)on=i;});links.forEach(function(a,i){a.classList.toggle('on',i===on);});}
+  addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+</body>
+</html>
