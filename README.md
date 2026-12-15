@@ -28,3 +28,7 @@
 思源宋体 / 思源黑体、霞鹜文楷、霞鹜漫黑、站酷快乐 / 站酷小薇、昭源甜圆、龙藏体、马善政毛笔楷书、志莽行书、Caveat、Lora、Crimson Text、Anonymous Pro、EB Garamond、Playfair Display、悠哉字体、小赖字体均为 SIL Open Font License；Special Elite 为 Apache License 2.0。授权文本见 `fonts/`。
 
 部署：推送到 `main` 后 Cloudflare Pages 自动发布。
+
+## 桌面版（Pake）
+
+`.github/workflows/desktop.yml` 用 [Pake](https://pake.run) 把 https://xhs.zenmind.club 打包成 Windows（`XHS-Setup.msi`）和 Mac（`XHS-Mac.dmg`，Apple 芯片 + Intel 通用）安装文件，发布在 GitHub 的 Releases 里。改动这个文件或图标（`icon.png` / `icon.ico` / `icon.icns`）后推送会自动打包，也可以在 Actions 页面手动点 Run workflow。桌面版打开的是线上网站，网站更新后应用里自动是新版。
