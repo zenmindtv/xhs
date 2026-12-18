@@ -8,7 +8,8 @@
 
 - 视觉与排版规矩：`DESIGN.md`
 - 使用说明：`guide.html`（页面顶栏「使用说明」）
-- 文章只存在浏览器的 localStorage 里（键名 `xhs.v1`），不上传。
+- 文章只存在浏览器的 localStorage 里（键名 `xhs.v1`），照片在 IndexedDB（`xhs-photos`），都不上传。
+- 导出三档：小（WebP，短边 720）/ 中（PNG，1080）/ 大（PNG，1620），逐张或 zip。
 
 ## 文件
 
@@ -19,6 +20,8 @@
 | `textures.js` | 纸张材质纹理（程序生成，来自 letter） |
 | `decor.js` | 纸面装饰和纸张版式（航空信纸、明信片、笔记本、节日纸，来自 letter） |
 | `md.js` | Markdown 解析、换行（避头尾）、稿纸一字一格 |
+| `photos.js` | 正文照片：存进 IndexedDB（库 `xhs-photos`）、拆出照片行、排版测量、Markdown 内嵌 / 收回 |
+| `photo-frames.js` | 照片边框（与 card 照片拼贴、poster 同一份） |
 | `guide.html` | 使用说明 |
 | `fonts/` | 字体：card 小红书版的 9 个 + letter 多出来的 10 个 |
 | `_headers` | Cloudflare Pages 缓存设置 |

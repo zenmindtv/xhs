@@ -81,6 +81,7 @@ td:first-child{white-space:nowrap}
   <a href="#start">一分钟上手</a>
   <a href="#write">正文写法</a>
   <a href="#cover">封面</a>
+  <a href="#photo">照片</a>
   <a href="#paper">纸张</a>
   <a href="#font">字与墨</a>
   <a href="#layout">尺寸与版式</a>
@@ -137,8 +138,21 @@ td:first-child{white-space:nowrap}
     </div>
   </section>
 
+  <section id="photo">
+    <h2><span class="no">04</span>照片</h2>
+    <p class="lead">长文为主，照片点缀。照片跟着文字一起排，会自动分页，不会被切成两半。</p>
+    <div class="cards">
+      <div><b>插入正文</b><p>点正文框上方的「插入照片」，可以一次选好几张；也可以把照片直接拖进页面，或截图后在正文框里粘贴。照片放在光标所在的位置。</p></div>
+      <div><b>图注</b><p>正文里每张照片是一行 <code>![](img:…)</code>。在方括号里写字就是图注，比如 <code>![海边的下午](img:…)</code>。删掉这一行就是删掉照片，整行剪切粘贴就能挪位置。</p></div>
+      <div><b>边框</b><p>左栏「照片」：无边框、白边、拍立得、只加阴影、圆角细边、卷角＋胶带、撕边相纸、复古齿孔（和 card 照片拼贴、poster 同一套）。所有照片用同一种边框。</p></div>
+      <div><b>宽度与倾斜</b><p>照片宽度按正文宽度的百分比；勾上「轻微歪一点」，每张照片会有一点不同的角度，像贴在本子上。太高的照片会自动缩小，最多占一页的八成。</p></div>
+      <div><b>封面照片</b><p>左栏「封面照片」选一张，会放在封面标题上方，标题自动缩小让位。</p></div>
+      <div><b>存在哪里</b><p>照片只存在这台电脑的浏览器里（缩到长边 1800 像素），不上传。导出 Markdown 时照片会一起写进 .md 文件，换电脑导入也能看到。</p></div>
+    </div>
+  </section>
+
   <section id="paper">
-    <h2><span class="no">04</span>纸张</h2>
+    <h2><span class="no">05</span>纸张</h2>
     <p class="lead">和「写信 Letter」同一套纸：<b>纸 = 纸色 × 材质 × 线格</b>，再加装饰。点一款预设会同时设好这几项，之后可以单独改。</p>
     <h3>预设（31 款）</h3>
     <p>日常：青瓷、素白、米色信笺、红线信笺、宣纸、素蓝、素绿、暖灰、米白、胭脂、亚麻、再生纸、牛皮纸、羊皮纸、夜色、航空信纸、明信片、笔记本、葱皮打字纸、直纹信纸、毛边手工纸、洒金红笺、和纸、灰粉、雾蓝。<br>节日与派对：新春红笺、圣诞夜、中秋月夜、生日派对、情人节、新年烟花（纸上自带图案，选中时会清掉装饰）。</p>
@@ -154,7 +168,7 @@ td:first-child{white-space:nowrap}
   </section>
 
   <section id="font">
-    <h2><span class="no">05</span>字与墨</h2>
+    <h2><span class="no">06</span>字与墨</h2>
     <p class="lead">19 款字体全部随网站一起提供，不需要你电脑上装。第一次切换某款字体要下载一两秒。</p>
     <table>
       <tr><th>分组</th><th>字体</th></tr>
@@ -166,7 +180,7 @@ td:first-child{white-space:nowrap}
   </section>
 
   <section id="layout">
-    <h2><span class="no">06</span>尺寸与版式</h2>
+    <h2><span class="no">07</span>尺寸与版式</h2>
     <table>
       <tr><th>尺寸</th><th>导出像素</th><th>适合</th></tr>
       <tr><td>竖版 3:4</td><td>1080 × 1440</td><td>小红书笔记和封面（推荐）</td></tr>
@@ -179,16 +193,23 @@ td:first-child{white-space:nowrap}
   </section>
 
   <section id="export">
-    <h2><span class="no">07</span>下载图片</h2>
+    <h2><span class="no">08</span>下载图片</h2>
+    <p class="lead">顶栏先选尺寸，再下载。三档都是按目标尺寸直接排版，不是把大图缩小，所以小图的字一样清楚。</p>
+    <table>
+      <tr><th>档位</th><th>格式</th><th>竖版 3:4 的像素</th><th>适合</th></tr>
+      <tr><td>小</td><td>WebP</td><td>720 × 960</td><td>纯文字笔记，体积约为 PNG 的十分之一；浏览器不能存 WebP 时自动改成 JPG</td></tr>
+      <tr><td>中</td><td>PNG</td><td>1080 × 1440</td><td>小红书标准尺寸（默认）</td></tr>
+      <tr><td>大</td><td>PNG</td><td>1620 × 2160</td><td>打印、高清存档</td></tr>
+    </table>
     <div class="cards">
-      <div><b>下载全部（zip）</b><p>所有图打成一个 zip，文件名 <code>xhs-01-cover.png</code>、<code>xhs-02.png</code>……按发布顺序排好。</p></div>
+      <div><b>下载全部（zip）</b><p>所有图打成一个 zip，文件名 <code>xhs-01-cover.png</code>、<code>xhs-02.png</code>……按发布顺序排好；zip 名带档位，如 <code>xhs-20261218-1130-s.zip</code>。</p></div>
       <div><b>逐张下载</b><p>一张一张存，适合打不开 zip 的手机。浏览器可能会问一次「允许下载多个文件」。</p></div>
       <div><b>放大查看</b><p>点任意一张放大，<kbd>←</kbd> <kbd>→</kbd> 翻页，<kbd>Esc</kbd> 关闭。iPhone 上长按放大的图可以直接存到相册。</p></div>
     </div>
   </section>
 
   <section id="md">
-    <h2><span class="no">08</span>导入 / 导出 Markdown</h2>
+    <h2><span class="no">09</span>导入 / 导出 Markdown</h2>
     <p class="lead">写好的文章可以存成 <code>.md</code> 文件，放进 Obsidian、Typora 或网盘；下次导入接着改，<b>纸张、字体、尺寸也会一起恢复</b>。</p>
     <ol class="steps">
       <li><b>导出</b>：顶栏或右栏的「导出 Markdown」，或按 <kbd>Ctrl</kbd>+<kbd>S</kbd>。文件名是「封面标题 日期.md」。</li>
@@ -211,7 +232,7 @@ xhs: {"paper":"cream","font":"longcang","format":"p34", …}
   </section>
 
   <section id="keys">
-    <h2><span class="no">09</span>快捷键</h2>
+    <h2><span class="no">10</span>快捷键</h2>
     <table>
       <tr><th>按键</th><th>作用</th></tr>
       <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>导出 Markdown</td></tr>
@@ -223,7 +244,7 @@ xhs: {"paper":"cream","font":"longcang","format":"p34", …}
   </section>
 
   <section id="faq">
-    <h2><span class="no">10</span>常见问题</h2>
+    <h2><span class="no">11</span>常见问题</h2>
     <h3>图片太多了怎么办？</h3>
     <p>小红书一篇笔记的图片数量有上限。可以调小字号、行距或页边距，或者把文章拆成两篇。</p>
     <h3>换了字体，图上还是旧字体？</h3>
@@ -232,7 +253,7 @@ xhs: {"paper":"cream","font":"longcang","format":"p34", …}
     <p>存在这个浏览器的本地存储里（换浏览器或清理网站数据就没了）。重要的文章记得「导出 Markdown」留一份。</p>
     <h3>和 card 里的小红书版有什么不同？</h3>
     <p>排版、分页、封面、下载方式都沿用 card 的小红书版；纸张换成「写信 Letter」的整套纸，字体加上了 Letter 多出来的几款，新增 Markdown 导入导出和这份说明。</p>
-    <div class="foot">小红书排版 xhs · V1.0 · 字体均为开源授权（SIL OFL / Apache 2.0），授权文本见 <code>fonts/</code>。</div>
+    <div class="foot">小红书排版 xhs · V1.1 · 字体均为开源授权（SIL OFL / Apache 2.0），授权文本见 <code>fonts/</code>。</div>
   </section>
 </main>
 </div>
