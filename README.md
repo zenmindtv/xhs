@@ -21,6 +21,7 @@
 | `decor.js` | 纸面装饰和纸张版式（航空信纸、明信片、笔记本、节日纸，来自 letter） |
 | `md.js` | Markdown 解析、换行（避头尾）、稿纸一字一格 |
 | `photos.js` | 正文照片：存进 IndexedDB（库 `xhs-photos`）、拆出照片行、排版测量、Markdown 内嵌 / 收回 |
+| `localfonts.js` | 本机字体：导入自己电脑上的字体文件，只存在浏览器 IndexedDB（`zm-local-fonts`），不上传（letter / xhs / poster 同一份） |
 | `photo-frames.js` | 照片边框（与 card 照片拼贴、poster 同一份） |
 | `guide.html` | 使用说明 |
 | `fonts/` | 字体：card 小红书版的 9 个 + letter 多出来的 10 个 |
@@ -35,3 +36,7 @@
 ## 桌面版（Pake）
 
 `.github/workflows/desktop.yml` 用 [Pake](https://pake.run) 把 https://xhs.zenmind.club 打包成 Windows（`XHS-Setup.msi`）和 Mac（`XHS-Mac.dmg`，Apple 芯片 + Intel 通用）安装文件，发布在 GitHub 的 Releases 里。改动这个文件或图标（`icon.png` / `icon.ico` / `icon.icns`）后推送会自动打包，也可以在 Actions 页面手动点 Run workflow。桌面版打开的是线上网站，网站更新后应用里自动是新版。
+
+
+## 本机字体（V1.2）
+字体菜单最下面「＋ 导入 / 管理本机字体…」：选自己电脑上的 TTF / OTF / WOFF 字体。字体只存在这台电脑的这个浏览器里，不上传、不进仓库，适合买来只能自己用的商业字体。换电脑或换浏览器要重新导入；在 letter、poster 导入过的，在这里也要再导入一次（每个网站各存一份）。

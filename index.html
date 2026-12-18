@@ -186,7 +186,7 @@
 <body>
 <header class="topbar">
   <a class="brand" href="./"><i></i><span>小红书排版</span><small>xhs</small></a>
-  <div class="nav-ver" id="ver">V1.1</div>
+  <div class="nav-ver" id="ver">V1.2</div>
   <a class="guide-btn" href="guide.html" target="_blank" rel="noopener">使用说明</a>
   <div class="top-actions">
     <span class="privacy">文字只在本机处理</span>
@@ -295,9 +295,10 @@
 <script src="md.js"></script>
 <script src="photo-frames.js"></script>
 <script src="photos.js"></script>
+<script src="localfonts.js"></script>
 <script>
 (function(){
-  var VERSION='V1.1', KEY='xhs.v1';
+  var VERSION='V1.2', KEY='xhs.v1';
   var FALLBACK=',"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
   /* 字体：小红书版原有 8 款（id 不变）+ 写信 Letter 的 11 款 */
   var FONTS={
@@ -747,12 +748,28 @@
       var ps=d.layers.map(function(l){return /px/.test(l.pos)?l.pos.replace(/([\d.]+)px/g,function(_,n){return (n/420*100).toFixed(1)+'%';}):l.pos;}).join(',');
       return '<button type="button" data-v="'+k+'"><div class="sw" style="'+(bg?('background-image:'+bg+';background-size:'+sz+';background-position:'+ps).replace(/"/g,'&quot;'):'')+'"></div>'+D.n+'</button>';
     }).join('');
-    var groups={};Object.keys(FONTS).forEach(function(k){var f=FONTS[k];(groups[f.g]=groups[f.g]||[]).push(k);});
-    elFont.innerHTML=Object.keys(groups).map(function(g){return '<optgroup label="'+g+'">'+groups[g].map(function(k){return '<option value="'+k+'">'+FONTS[k].n+'</option>';}).join('')+'</optgroup>';}).join('');
+    buildFontSelect();
     var fg={};Object.keys(FORMATS).forEach(function(k){var F=FORMATS[k];(fg[F.g]=fg[F.g]||[]).push(k);});
     elSize.innerHTML=Object.keys(fg).map(function(g){return '<optgroup label="'+g+'">'+fg[g].map(function(k){var F=FORMATS[k];return '<option value="'+k+'">'+F.n+(F.d?'（'+F.d+'）':'')+'：'+Math.round(F.w*F.q)+' × '+Math.round(F.h*F.q)+' px</option>';}).join('')+'</optgroup>';}).join('');
     $('inks').innerHTML='<button type="button" data-ink="">随纸</button>'+P.INKS.map(function(i){return '<button type="button" class="dot" data-ink="'+i.c+'" style="background:'+i.c+'" title="'+i.n+'"></button>';}).join('')+'<label class="pick" title="自选墨色"><input type="color" id="inkPick"></label>';
   }
+  /* 本机字体（V1.2）：字体 id 是 local:编号，只在这台电脑的浏览器里 */
+  var LF_G='本机字体（只在这台电脑）';
+  function buildFontSelect(){
+    var groups={};Object.keys(FONTS).forEach(function(k){var f=FONTS[k];(groups[f.g]=groups[f.g]||[]).push(k);});
+    elFont.innerHTML=Object.keys(groups).map(function(g){return '<optgroup label="'+g+'">'+groups[g].map(function(k){return '<option value="'+k+'">'+FONTS[k].n.replace(/</g,'&lt;')+'</option>';}).join('')+'</optgroup>';}).join('')
+      +'<optgroup label="本机字体"><option value="__lf">＋ 导入 / 管理本机字体…</option></optgroup>';
+    if(FONTS[S.font])elFont.value=S.font;
+  }
+  function syncLocalFonts(l){
+    Object.keys(FONTS).forEach(function(k){if(FONTS[k].local)delete FONTS[k];});
+    l.forEach(function(e){FONTS['local:'+e.id]={g:LF_G,n:e.name,css:'"'+e.family+'"',local:true};});
+    buildFontSelect();
+    if(/^local:/.test(S.font)&&!FONTS[S.font])say('这篇用的本机字体在这台电脑上没有，暂时用钢笔行书显示');
+    ensureFont().then(function(){renderAll();});
+  }
+  LocalFonts.onChange(syncLocalFonts);
+  LocalFonts.init();
   function buildSwatchState(){
     [].forEach.call(document.querySelectorAll('.papers button'),function(b){b.classList.toggle('on',b.dataset.v===S.paper);});
     var pr=P.presetById(S.paper);$('paperName').textContent=pr?pr.n:'自定义';
@@ -775,7 +792,7 @@
   }
   function sanitizeS(){
     if(!FORMATS[S.format])S.format='p34';
-    if(!FONTS[S.font])S.font='longcang';
+    if(!FONTS[S.font]&&!/^local:/.test(S.font))S.font='longcang';
     if(!/^#[0-9a-f]{6}$/i.test(S.paperColor))S.paperColor=DEFAULT_S.paperColor;
     if(S.ink&&!/^#[0-9a-f]{6}$/i.test(S.ink))S.ink='';
     if(!LT.MATERIALS[S.material])S.material='smooth';
@@ -836,7 +853,7 @@
     var fams=font().css.split(',');
     return Promise.all(fams.map(function(n){return document.fonts.load('400 40px '+n,'今天 Hello');})).catch(function(){});
   }
-  elFont.addEventListener('change',function(){S.font=elFont.value;update();say('正在加载字体…');ensureFont().then(function(){renderAll();say('');});});
+  elFont.addEventListener('change',function(){if(elFont.value==='__lf'){elFont.value=FONTS[S.font]?S.font:'longcang';LocalFonts.openManager({onAdd:function(e){S.font='local:'+e.id;update();ensureFont().then(function(){renderAll();});say('已换成本机字体「'+e.name+'」');}});return;}S.font=elFont.value;update();say('正在加载字体…');ensureFont().then(function(){renderAll();say('');});});
   function bindList(id,fn){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(b&&this.contains(b))fn(b);});}
   function onPaperClick(b){
     var p=P.presetById(b.dataset.v);if(!p)return;
