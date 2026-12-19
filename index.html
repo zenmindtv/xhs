@@ -242,7 +242,11 @@ if(m){document.documentElement.classList.add('m');if(sa)document.documentElement
   html.m .papers,html.m .decors{display:flex;overflow-x:auto;gap:10px;padding:4px 2px 6px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   html.m .papers::-webkit-scrollbar,html.m .decors::-webkit-scrollbar,html.m .mchips::-webkit-scrollbar{display:none}
   html.m .papers button,html.m .decors button{flex:0 0 62px;scroll-snap-align:start;font-size:11.5px}
-  html.m #material{display:none}
+  html.m #material,html.m #font{display:none}
+  html.m .mfonts button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 13px;border-radius:12px}
+  html.m .mfonts button b{font-size:14px;font-weight:600;color:var(--ink)}
+  html.m .mfonts button small{font-size:11px;font-weight:500;color:var(--faint)}
+  html.m .mfonts button.on b{color:var(--acc)}
   html.m .mchips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   html.m .mchips button{flex:none;font:inherit;font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--muted);white-space:nowrap}
   html.m .mchips button.on{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
@@ -286,7 +290,7 @@ if(m){document.documentElement.classList.add('m');if(sa)document.documentElement
 <body>
 <header class="topbar">
   <a class="brand" href="./"><i></i><span>小红书排版</span><small>xhs</small></a>
-  <div class="nav-ver" id="ver">V1.4</div>
+  <div class="nav-ver" id="ver">V1.4.1</div>
   <a class="guide-btn" href="guide.html" target="_blank" rel="noopener">使用说明</a>
   <a class="ghdl" href="https://github.com/zenmindtv/xhs/releases/latest" target="_blank" rel="noopener" aria-label="下载桌面版（GitHub）" data-tip="下载小红书排版桌面版 · Windows / Mac（GitHub）"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
   <button type="button" id="mInstall" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>装到桌面</button>
@@ -325,6 +329,7 @@ if(m){document.documentElement.classList.add('m');if(sa)document.documentElement
       <div class="sec-h"><span class="n">2</span>字与墨</div>
       <label for="font">字体</label>
       <select id="font"></select>
+      <div class="mchips mfonts" id="mFonts"></div>
       <div class="madv"><label>墨色</label>
       <div class="swatches inks" id="inks"></div></div>
     </section>
@@ -424,7 +429,7 @@ if(m){document.documentElement.classList.add('m');if(sa)document.documentElement
 <script src="colorpick.js"></script>
 <script>
 (function(){
-  var VERSION='V1.4', KEY='xhs.v1';
+  var VERSION='V1.4.1', KEY='xhs.v1';
   var FALLBACK=',"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
   /* 字体：小红书版原有 8 款（id 不变）+ 写信 Letter 的 11 款 */
   var FONTS={
@@ -887,7 +892,10 @@ if(m){document.documentElement.classList.add('m');if(sa)document.documentElement
     elFont.innerHTML=Object.keys(groups).map(function(g){return '<optgroup label="'+g+'">'+groups[g].map(function(k){return '<option value="'+k+'">'+FONTS[k].n.replace(/</g,'&lt;')+'</option>';}).join('')+'</optgroup>';}).join('')
       +'<optgroup label="本机字体"><option value="__lf">＋ 导入 / 管理本机字体…</option></optgroup>';
     if(FONTS[S.font])elFont.value=S.font;
+    $('mFonts').innerHTML=Object.keys(FONTS).map(function(k){var f=FONTS[k];return '<button type="button" data-v="'+k+'"><b>'+f.n.split('（')[0].replace(/</g,'&lt;')+'</b><small>'+(f.local?'本机':f.g.split('（')[0])+'</small></button>';}).join('')+'<button type="button" data-v="__lf"><b>＋ 本机字体</b><small>导入</small></button>';
+    markFont();
   }
+  function markFont(){[].forEach.call(document.querySelectorAll('#mFonts button'),function(b){b.classList.toggle('on',b.dataset.v===S.font);});}
   function syncLocalFonts(l){
     Object.keys(FONTS).forEach(function(k){if(FONTS[k].local)delete FONTS[k];});
     l.forEach(function(e){FONTS['local:'+e.id]={g:LF_G,n:e.name,css:'"'+e.family+'"',local:true};});
@@ -916,7 +924,7 @@ if(m){document.documentElement.classList.add('m');if(sa)document.documentElement
     [].forEach.call(document.querySelectorAll('#expSize button'),function(b){b.classList.toggle('on',b.dataset.v===S.exp);});
     var co=S.cover&&XP.get(S.cover,function(){syncUI();schedule(0);});$('cthumb').style.backgroundImage=co&&co.data?'url('+co.data+')':'';$('cthumb').textContent=S.cover?'':'无';$('coverDel').disabled=!S.cover;
     $('fsV').textContent=S.fs+' px';$('tsV').textContent=S.ts+' px';$('lhV').textContent=(+S.lh).toFixed(2);$('padV').textContent=S.pad+' px';
-    elFont.value=S.font;elSize.value=S.format;buildSwatchState();
+    elFont.value=S.font;elSize.value=S.format;markFont();buildSwatchState();
   }
   function sanitizeS(){
     if(!FORMATS[S.format])S.format='p34';
@@ -982,6 +990,7 @@ if(m){document.documentElement.classList.add('m');if(sa)document.documentElement
     return Promise.all(fams.map(function(n){return document.fonts.load('400 40px '+n,'今天 Hello');})).catch(function(){});
   }
   elFont.addEventListener('change',function(){if(elFont.value==='__lf'){elFont.value=FONTS[S.font]?S.font:'longcang';LocalFonts.openManager({onAdd:function(e){S.font='local:'+e.id;update();ensureFont().then(function(){renderAll();});say('已换成本机字体「'+e.name+'」');}});return;}S.font=elFont.value;update();say('正在加载字体…');ensureFont().then(function(){renderAll();say('');});});
+  bindList('mFonts',function(b){elFont.value=b.dataset.v;elFont.dispatchEvent(new Event('change'));markFont();});
   function bindList(id,fn){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(b&&this.contains(b))fn(b);});}
   function onPaperClick(b){
     var p=P.presetById(b.dataset.v);if(!p)return;
@@ -1011,6 +1020,8 @@ if(m){document.documentElement.classList.add('m');if(sa)document.documentElement
   var MOB=document.documentElement.classList.contains('m');
   if(MOB)(function(){
     $('zclose').textContent='关闭';
+    // 字体放到纸张上面：把「字与墨」挪到最前，编号跟着换
+    (function(){var secs=$('left').querySelectorAll('.sec');if(secs.length>1){$('left').insertBefore(secs[1],secs[0]);secs[1].querySelector('.n').textContent='1';secs[0].querySelector('.n').textContent='2';}})();
     // 收起 / 展开：编辑区的提示与署名，侧栏的更多设置
     $('mMoreW').addEventListener('click',function(){var o=$('wAdv').classList.toggle('open');this.textContent=o?'－ 收起提示和署名':'＋ 标题下方提示、署名';});
     $('mMoreS').addEventListener('click',function(){var o=$('left').classList.toggle('open');this.textContent=o?'收起更多设置 ▴':'更多设置：纸色、装饰、墨色、尺寸、行距、照片 ▾';});
