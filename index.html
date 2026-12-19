@@ -2,7 +2,18 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* 手机打开自动用手机简版（V1.4）：?full 留在完整版（这次打开期间有效），?m 强制手机版；装到桌面后从图标打开总是手机版 */
+try{(function(){var q=location.search,ss=sessionStorage;if(/[?&]full\b/.test(q))ss.setItem('xhs-full','1');if(/[?&](m|app)\b/.test(q))ss.removeItem('xhs-full');
+var sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+var m=/[?&](m|app)\b/.test(q)||sa||(!ss.getItem('xhs-full')&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700&&!/Pake|Tauri/i.test(navigator.userAgent));
+if(m){document.documentElement.classList.add('m');if(sa)document.documentElement.classList.add('sa');var l=document.createElement('link');l.rel='manifest';l.href='m.webmanifest';document.head.appendChild(l);}})();}catch(e){}</script>
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小红书排版">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>小红书排版 · xhs</title>
 <meta name="description" content="把一篇文字排成小红书多图：选一张纸，贴进文章，自动分页，一次下载全部图片。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='4' width='44' height='56' rx='6' fill='%23f6f0e1' stroke='%238b3a2e' stroke-width='4'/%3E%3Cpath d='M19 22h26M19 32h26M19 42h16' stroke='%238b3a2e' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -188,13 +199,97 @@
 .ghdl:hover::after,.ghdl:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 .ghdl{margin-left:8px}
 </style>
+<style>
+  /* ===== 手机简版（V1.4）：只在 html.m 下生效，电脑版不受影响 ===== */
+  .sec-h+.madv>label:first-child{margin-top:10px}
+  .mchips,.mtog,.mfull,.mtip,#mDock,#mMask,.msheet,#mInstall{display:none}
+  html.m{-webkit-text-size-adjust:100%}
+  html.m body{padding-bottom:calc(86px + env(safe-area-inset-bottom));overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+  html.m.kb body{padding-bottom:0}
+  html.m .topbar{position:sticky;top:0;height:calc(50px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;flex-wrap:nowrap;gap:8px}
+  html.m .brand{font-size:16px}
+  html.m .brand small,html.m .ghdl,html.m .top-actions{display:none}
+  html.m .nav-ver{font-size:10px;padding:1px 6px}
+  html.m .guide-btn{margin-left:auto;padding:6px 10px;font-size:12.5px}
+  html.m #mInstall:not([hidden]){display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--ink)}
+  html.m .app{display:flex;flex-direction:column;padding:10px 10px 0;gap:10px}
+  html.m .panel,html.m .panel.edit{width:100%;max-height:none;position:static;padding:14px;border-radius:14px}
+  html.m .panel.edit{order:1}
+  html.m .main{order:2;width:100%}
+  html.m #left{order:3}
+  /* 编辑：放最上面 */
+  html.m .panel h1{font-size:15px}
+  html.m .panel.edit textarea#title{height:66px;min-height:52px}
+  html.m .panel.edit textarea#text{height:38vh;min-height:190px}
+  html.m textarea,html.m input[type=text],html.m select{font-size:16px}
+  html.m .mdhelp{display:none}
+  html.m .madv{display:none}
+  html.m .open .madv,html.m .madv.open{display:block}
+  html.m .mtog{display:block;font:inherit;font-size:13px;font-weight:600;color:var(--acc);background:none;border:0;padding:10px 0 0;cursor:pointer}
+  html.m .textlab .btn.sm{padding:8px 12px;font-size:13px}
+  /* 预览：横着滑的一排 */
+  html.m .bar{padding:2px 4px 8px}
+  html.m .bar .pill{display:none!important}
+  html.m .grid{display:flex;gap:10px;padding:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;border-radius:14px;scrollbar-width:none}
+  html.m .grid::-webkit-scrollbar{display:none}
+  html.m .card{flex:0 0 44vw;max-width:220px;padding:5px;scroll-snap-align:start;border-radius:10px}
+  html.m .card:hover{transform:none}
+  html.m .card .ft{margin-top:5px;font-size:11px}
+  html.m .card .ft button{display:none}
+  html.m .main>.tip{display:none}
+  html.m .mtip{display:block;font-size:12px;color:var(--faint);margin:8px 4px 0;line-height:1.6}
+  /* 选纸：纸样横着滑，材质改成小标签 */
+  html.m .papers,html.m .decors{display:flex;overflow-x:auto;gap:10px;padding:4px 2px 6px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  html.m .papers::-webkit-scrollbar,html.m .decors::-webkit-scrollbar,html.m .mchips::-webkit-scrollbar{display:none}
+  html.m .papers button,html.m .decors button{flex:0 0 62px;scroll-snap-align:start;font-size:11.5px}
+  html.m #material{display:none}
+  html.m .mchips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  html.m .mchips button{flex:none;font:inherit;font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--muted);white-space:nowrap}
+  html.m .mchips button.on{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+  html.m .seg button{padding:9px 0;font-size:13px}
+  html.m .swatches button,html.m .swatches .pick{width:30px;height:30px}
+  html.m .inks button{min-width:30px}
+  html.m .inks button.dot{width:30px}
+  html.m input[type=range]{height:28px}
+  html.m #left .mtog{width:100%;text-align:center;padding:14px 0 4px;font-size:14px}
+  html.m .mfull{display:block;text-align:center;font-size:12.5px;color:var(--faint);margin:10px 0 2px;text-decoration:none}
+  /* 底部大按钮：存到相册 */
+  html.m #mDock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(244,241,234,0))}
+  html.m.kb #mDock{display:none}
+  html.m #mSave{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;padding:15px;font-size:16px;border-radius:14px}
+  html.m #mSave svg{width:20px;height:20px}
+  /* 底部抽屉 */
+  html.m #mMask{display:block;position:fixed;inset:0;background:rgba(30,20,10,.3);opacity:0;pointer-events:none;transition:opacity .2s;z-index:44}
+  html.m #mMask.on{opacity:1;pointer-events:auto}
+  html.m .msheet{display:block;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--surface);border-radius:18px 18px 0 0;box-shadow:0 -10px 40px -10px rgba(0,0,0,.3);transform:translateY(105%);transition:transform .24s cubic-bezier(.2,.8,.2,1);max-height:82vh;overflow:auto;padding:8px 16px calc(18px + env(safe-area-inset-bottom));visibility:hidden;transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility 0s .24s}
+  html.m .msheet.on{transform:none;visibility:visible;transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+  html.m .msheet [hidden]{display:none!important}
+  html.m .msheet .grab{width:38px;height:5px;border-radius:3px;background:var(--line2);margin:2px auto 12px}
+  html.m .msheet h3{margin:0 0 12px;font-size:16px;display:flex;justify-content:space-between;align-items:baseline}
+  html.m .msheet h3 small{font-weight:400;color:var(--muted);font-size:12.5px}
+  html.m .msheet .seg{margin-bottom:14px}
+  html.m .msheet .big{display:flex;width:100%;justify-content:center;padding:15px;font-size:16px;border-radius:14px;margin-bottom:10px}
+  html.m .msheet .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  html.m .msheet .two .btn{padding:12px;font-size:14px;border-radius:12px}
+  html.m .msheet .tip{margin:12px 2px 0;font-size:12.5px;color:var(--muted)}
+  html.m .msheet .tip b{color:var(--ink)}
+  html.m #msg{top:calc(58px + env(safe-area-inset-top));bottom:auto;animation:none;font-size:13.5px;max-width:92vw}
+  /* 放大查看：手指左右滑翻页，长按存图 */
+  html.m #zoom{padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+  html.m #zoom img{max-height:calc(100vh - 150px);-webkit-touch-callout:default}
+  html.m #zoom button{padding:10px 14px}
+  html.m #zoom button#zdl{display:none}
+  html.m .zhint{display:block;width:100%;text-align:center;color:rgba(255,255,255,.6);font-size:12.5px;margin-top:4px}
+  .zhint{display:none}
+</style>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="./"><i></i><span>小红书排版</span><small>xhs</small></a>
-  <div class="nav-ver" id="ver">V1.3</div>
+  <div class="nav-ver" id="ver">V1.4</div>
   <a class="guide-btn" href="guide.html" target="_blank" rel="noopener">使用说明</a>
   <a class="ghdl" href="https://github.com/zenmindtv/xhs/releases/latest" target="_blank" rel="noopener" aria-label="下载桌面版（GitHub）" data-tip="下载小红书排版桌面版 · Windows / Mac（GitHub）"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <button type="button" id="mInstall" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>装到桌面</button>
   <div class="top-actions">
     <span class="privacy">文字只在本机处理</span>
     <button id="mdIn" class="btn" type="button" title="Ctrl/⌘ + O">导入 Markdown</button>
@@ -216,37 +311,40 @@
       <div class="papers" id="papers"></div>
       <div class="grp">节日与派对</div>
       <div class="papers" id="papers2"></div>
-      <label>纸色</label>
-      <div class="swatches" id="paperColors"></div>
+      <div class="madv"><label>纸色</label>
+      <div class="swatches" id="paperColors"></div></div>
       <label for="material">材质</label>
       <select id="material"></select>
+      <div class="mchips" id="mMats"></div>
       <label>线格</label>
       <div class="seg" id="rules"></div>
-      <label>装饰</label>
-      <div class="decors" id="decors"></div>
+      <div class="madv"><label>装饰</label>
+      <div class="decors" id="decors"></div></div>
     </section>
     <section class="sec">
       <div class="sec-h"><span class="n">2</span>字与墨</div>
       <label for="font">字体</label>
       <select id="font"></select>
-      <label>墨色</label>
-      <div class="swatches inks" id="inks"></div>
+      <div class="madv"><label>墨色</label>
+      <div class="swatches inks" id="inks"></div></div>
     </section>
     <section class="sec">
       <div class="sec-h"><span class="n">3</span>版式 <span class="sub"><button type="button" id="resetAll" class="linkbtn">恢复默认</button></span></div>
-      <label for="size">图片尺寸</label>
-      <select id="size"></select>
+      <div class="madv"><label for="size">图片尺寸</label>
+      <select id="size"></select></div>
       <div class="lab">正文字号 <b id="fsV"></b></div>
       <input type="range" id="fs" min="32" max="72" step="1" value="46">
-      <div class="lab">封面标题字号 <b id="tsV"></b></div>
+      <div class="madv"><div class="lab">封面标题字号 <b id="tsV"></b></div>
       <input type="range" id="ts" min="56" max="150" step="2" value="96">
       <div class="lab">行距 <b id="lhV"></b></div>
       <input type="range" id="lh" min="1.3" max="2.4" step="0.05" value="1.75">
       <div class="lab">页边距 <b id="padV"></b></div>
       <input type="range" id="pad" min="50" max="180" step="2" value="96">
-      <label class="chk"><input type="checkbox" id="pnum" checked> 正文页底部显示页码（封面不显示）</label>
+      <label class="chk"><input type="checkbox" id="pnum" checked> 正文页底部显示页码（封面不显示）</label></div>
+      <button type="button" class="mtog" id="mMoreS">更多设置：纸色、装饰、墨色、尺寸、行距、照片 ▾</button>
+      <a class="mfull" href="?full">切换到电脑版完整界面</a>
     </section>
-    <section class="sec">
+    <section class="sec madv">
       <div class="sec-h"><span class="n">4</span>照片 <span class="sub">右边「插入照片」放进正文</span></div>
       <label for="frame">边框</label>
       <select id="frame"></select>
@@ -263,16 +361,18 @@
       <span class="pill" id="gridPill" style="display:none">对齐线格</span>
     </div>
     <div class="grid well" id="grid"></div>
+    <div class="mtip">左右滑动看全部图片，点一张放大。</div>
     <div class="tip">发布小提示：小红书一篇笔记的图片数量有上限，页数太多时可以调小字号或拆成两篇；封面建议用 3:4 竖图，在信息流里显示更完整。点任意一张可放大，放大后可用 <kbd>←</kbd> <kbd>→</kbd> 翻页、<kbd>Esc</kbd> 关闭。iPhone 上 zip 不方便时，放大单张后长按图片即可保存到相册。把 .md 文件拖进这里也能导入。</div>
   </div>
   <div class="panel edit">
     <h1>编辑文章 <span class="mini"><button type="button" id="mdIn2">导入 .md</button><button type="button" id="mdOut2">导出 .md</button></span></h1>
     <label for="title" style="margin-top:10px">封面标题</label>
     <textarea id="title" placeholder="例如：一个人在澳洲做外贸的第三年"></textarea>
-    <label for="swipe">标题下方提示</label>
+    <button type="button" class="mtog" id="mMoreW">＋ 标题下方提示、署名</button>
+    <div class="madv" id="wAdv"><label for="swipe">标题下方提示</label>
     <input type="text" id="swipe" value="全文向右滑 👉">
     <label for="author">副标题 / 署名（可留空）</label>
-    <input type="text" id="author" value="">
+    <input type="text" id="author" value=""></div>
     <div class="textlab"><label for="text">正文（整篇文章贴这里，自动分页）</label><button type="button" class="btn sm" id="photoIn">插入照片</button></div>
     <textarea id="text" placeholder="把文章贴进来……&#10;以「# 」开头的一行会变成标题"></textarea>
     <details class="mdhelp">
@@ -294,8 +394,26 @@
   </div>
 </div>
 <div id="msg"></div>
-<div id="zoom"><img id="zimg" alt=""><div class="zb"><button id="zprev">‹ 上一张</button><span class="zi" id="zi"></span><button id="znext">下一张 ›</button><button id="zdl">下载此图</button><button id="zclose">关闭 Esc</button></div></div>
+<div id="zoom"><img id="zimg" alt=""><div class="zhint">长按图片可以单独存到相册</div><div class="zb"><button id="zprev">‹ 上一张</button><span class="zi" id="zi"></span><button id="znext">下一张 ›</button><button id="zdl">下载此图</button><button id="zclose">关闭 Esc</button></div></div>
 
+<div id="mDock"><button type="button" id="mSave" class="btn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span id="mSaveT">存到相册</span></button></div>
+<div id="mMask"></div>
+<div class="msheet" id="mSheet">
+  <div class="grab"></div>
+  <h3>保存图片 <small id="mInfo"></small></h3>
+  <div class="seg" id="mExp"><button type="button" data-v="s">小·WebP</button><button type="button" data-v="m">中·标准</button><button type="button" data-v="l">大·高清</button></div>
+  <button type="button" class="btn primary big" id="mShare" disabled>正在生成…</button>
+  <div class="two"><button type="button" class="btn" id="mEach" disabled>逐张下载</button><button type="button" class="btn" id="mZip" disabled>打包 zip</button></div>
+  <p class="tip" id="mShareTip">iPhone：点「存到相册」，在弹出的菜单里选 <b>存储 N 张图像</b>，就进相册了。安卓：选「保存」或发到相册 / 图库。</p>
+</div>
+<div class="msheet" id="mInstallSheet">
+  <div class="grab"></div>
+  <h3>放到手机桌面</h3>
+  <p class="tip"><b>iPhone</b>：用 Safari 打开这个网页，点底部的分享按钮（方框加向上箭头），往下找「添加到主屏幕」。</p>
+  <p class="tip"><b>安卓</b>：用 Chrome 打开，点右上角 ⋮，选「安装应用」或「添加到主屏幕」。</p>
+  <p class="tip">装好后从桌面图标打开，全屏、没有地址栏；没网也能打开、排版。文章只存在这台手机上。</p>
+  <button type="button" class="btn big" id="mInstallOk" style="margin-top:14px">知道了</button>
+</div>
 <script src="textures.js"></script>
 <script src="decor.js"></script>
 <script src="paper.js"></script>
@@ -306,7 +424,7 @@
 <script src="colorpick.js"></script>
 <script>
 (function(){
-  var VERSION='V1.3', KEY='xhs.v1';
+  var VERSION='V1.4', KEY='xhs.v1';
   var FALLBACK=',"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
   /* 字体：小红书版原有 8 款（id 不变）+ 写信 Letter 的 11 款 */
   var FONTS={
@@ -748,6 +866,7 @@
     [].forEach.call(document.querySelectorAll('.papers button[data-v=airmail] .sw'),function(el){el.style.backgroundImage='url("'+LT.textureURL('laid')+'")';el.style.backgroundSize='144px';el.style.border='4px solid transparent';el.style.borderImage='repeating-linear-gradient(135deg,#c8353a 0 5px,#fbf8f1 5px 9px,#23498f 9px 14px,#fbf8f1 14px 18px) 4';});
     $('paperColors').innerHTML=P.PAPER_COLORS.map(function(c){return '<button type="button" data-c="'+c+'" style="background:'+c+'" title="'+c+'"></button>';}).join('')+'<label class="pick" title="自选纸色"><input type="color" id="paperPick"></label>';
     $('material').innerHTML=Object.keys(LT.MATERIALS).map(function(k){return '<option value="'+k+'">'+LT.MATERIALS[k].n+'</option>';}).join('');
+    $('mMats').innerHTML=Object.keys(LT.MATERIALS).map(function(k){return '<button type="button" data-v="'+k+'">'+LT.MATERIALS[k].n+'</button>';}).join('');
     $('rules').innerHTML=P.RULES.map(function(r){return '<button type="button" data-v="'+r[0]+'">'+r[1]+'</button>';}).join('');
     $('decors').innerHTML=Object.keys(LD.DECORS).map(function(k){
       var D=LD.DECORS[k],d=LD.decorFor(k,420,560,44,false,'#f6f0e1');
@@ -784,6 +903,7 @@
     var onC=false;[].forEach.call(document.querySelectorAll('#paperColors button'),function(b){var on=b.dataset.c.toLowerCase()===S.paperColor.toLowerCase();if(on)onC=true;b.classList.toggle('on',on);});
     document.querySelector('#paperColors .pick').classList.toggle('on',!onC);$('paperPick').value=S.paperColor;
     $('material').value=S.material;
+    [].forEach.call(document.querySelectorAll('#mMats button'),function(b){b.classList.toggle('on',b.dataset.v===S.material);});
     [].forEach.call(document.querySelectorAll('#rules button'),function(b){b.classList.toggle('on',b.dataset.v===S.rule);});
     [].forEach.call(document.querySelectorAll('#decors button'),function(b){b.classList.toggle('on',b.dataset.v===S.decor);});
     var onI=false;[].forEach.call(document.querySelectorAll('#inks button'),function(b){var on=(b.dataset.ink||'').toLowerCase()===(S.ink||'').toLowerCase();if(on)onI=true;b.classList.toggle('on',on);});
@@ -818,7 +938,7 @@
     try{var d=JSON.parse(localStorage.getItem(KEY)||'null');
       if(d){elTitle.value=d.ti||'';if(typeof d.sw==='string')elSwipe.value=d.sw;if(typeof d.a==='string')elAuthor.value=d.a;elText.value=d.t||'';applyStyle(d.S);}}catch(e){}
     if(!elTitle.value)elTitle.value=SAMPLE_TITLE;
-    if(!elText.value)elText.value=SAMPLE;
+    if(!elText.value)elText.value=document.documentElement.classList.contains('m')?SAMPLE.replace('右侧的正文框','正文框').replace('左边的纸张','下面的纸张').replace('点上面的「下载全部」，就能==一次拿到所有图片==','点底部的「存到相册」，==所有图片一次进相册=='):SAMPLE;
   }
   function update(){sanitizeS();syncUI();store();schedule();}
   buildPanel();
@@ -877,6 +997,7 @@
   bindList('paperColors',function(b){S.paperColor=b.dataset.c;S.paper='';update();});
   $('paperPick').addEventListener('input',function(){S.paperColor=this.value;S.paper='';update();});
   $('material').addEventListener('change',function(){S.material=this.value;S.paper='';update();});
+  bindList('mMats',function(b){S.material=b.dataset.v;S.paper='';update();});
   bindList('rules',function(b){S.rule=b.dataset.v;S.paper='';update();});
   bindList('decors',function(b){S.decor=b.dataset.v;update();});
   bindList('inks',function(b){S.ink=b.dataset.ink||'';update();});
@@ -886,6 +1007,93 @@
   load();sanitizeS();syncUI();renderAll();
   ensureFont().then(function(){renderAll();});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){renderAll();});
+  /* ---------- 手机简版（V1.4）：只在 html.m 下运行 ---------- */
+  var MOB=document.documentElement.classList.contains('m');
+  if(MOB)(function(){
+    $('zclose').textContent='关闭';
+    // 收起 / 展开：编辑区的提示与署名，侧栏的更多设置
+    $('mMoreW').addEventListener('click',function(){var o=$('wAdv').classList.toggle('open');this.textContent=o?'－ 收起提示和署名':'＋ 标题下方提示、署名';});
+    $('mMoreS').addEventListener('click',function(){var o=$('left').classList.toggle('open');this.textContent=o?'收起更多设置 ▴':'更多设置：纸色、装饰、墨色、尺寸、行距、照片 ▾';});
+    // 打字时键盘弹出：藏起底部按钮
+    function isTyping(el){return el&&(el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&/^(text|search|url|email)$/.test(el.type)));}
+    document.addEventListener('focusin',function(e){if(isTyping(e.target))document.documentElement.classList.add('kb');});
+    document.addEventListener('focusout',function(){setTimeout(function(){if(!isTyping(document.activeElement))document.documentElement.classList.remove('kb');},60);});
+    // 选中的纸样滚到看得见的位置
+    function showOn(){[].forEach.call(document.querySelectorAll('.papers,.mchips'),function(r){var b=r.querySelector('button.on');if(b)r.scrollLeft=Math.max(0,b.offsetLeft-r.offsetLeft-r.clientWidth/2+b.offsetWidth/2);});}
+    setTimeout(showOn,50);
+    // 底部按钮显示张数
+    function label(){var n=count();$('mSaveT').textContent=n?'存到相册（'+n+' 张）':'存到相册';}
+    setInterval(label,800);label();
+
+    /* 抽屉 */
+    var mask=$('mMask'),openSh=null;
+    function sheet(id){if(openSh)openSh.classList.remove('on');openSh=id?$(id):null;if(openSh)openSh.classList.add('on');mask.classList.toggle('on',!!openSh);}
+    mask.addEventListener('click',function(){sheet(null);});
+
+    /* 保存：先生成好图片，再一下交给系统分享（iPhone 选「存储 N 张图像」直接进相册） */
+    var prep={key:'',files:null,W:0,H:0,busy:false};
+    function curKey(){return JSON.stringify([S,elTitle.value,elSwipe.value,elAuthor.value,elText.value]);}
+    function canShareFiles(f){try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:f}));}catch(e){return false;}}
+    function setBusy(t){$('mShare').disabled=true;$('mEach').disabled=true;$('mZip').disabled=true;$('mShare').textContent=t;}
+    function setReady(){
+      var f=prep.files,tot=0;f.forEach(function(x){tot+=x.size;});
+      $('mInfo').textContent=f.length+' 张 · '+prep.W+'×'+prep.H+' · '+sizeTxt(tot);
+      var sh=canShareFiles(f);
+      $('mShare').hidden=!sh;$('mShare').disabled=false;$('mShare').textContent='存到相册（'+f.length+' 张）';
+      $('mEach').disabled=false;$('mZip').disabled=false;
+      $('mEach').classList.toggle('primary',!sh);
+      $('mShareTip').innerHTML=sh?'iPhone：点上面的按钮，在弹出的菜单里选 <b>存储 '+f.length+' 张图像</b>，就进相册了。安卓：选「保存」或发到图库。':'这个浏览器不能直接存进相册，用「逐张下载」。iPhone 也可以点上面预览里的图片放大，长按存到相册。';
+    }
+    function prepare(){
+      var k=curKey();
+      if(prep.files&&prep.key===k){setReady();return;}
+      if(prep.busy)return;
+      prep.busy=true;prep.files=null;setBusy('正在生成…');$('mInfo').textContent='';
+      exportImages().then(function(o){
+        var e=EXP[S.exp]||EXP.m;
+        prep.files=o.map(function(x){return new File([x.blob],x.name,{type:x.blob.type||e.type});});
+        prep.W=o.W;prep.H=o.H;prep.key=k;prep.busy=false;
+        if(curKey()!==k){prepare();return;}
+        setReady();
+      }).catch(function(err){prep.busy=false;setBusy('生成失败，点这里重试');$('mShare').disabled=false;$('mShare').hidden=false;prep.failed=true;say('生成图片失败：'+err,true);});
+    }
+    function syncExp(){[].forEach.call(document.querySelectorAll('#mExp button'),function(b){b.classList.toggle('on',b.dataset.v===S.exp);});}
+    $('mSave').addEventListener('click',function(){syncExp();sheet('mSheet');prepare();});
+    bindList('mExp',function(b){if(S.exp===b.dataset.v)return;S.exp=b.dataset.v;update();syncExp();prepare();});
+    $('mShare').addEventListener('click',function(){
+      if(prep.failed&&!prep.files){prep.failed=false;prepare();return;}
+      if(!prep.files)return;
+      navigator.share({files:prep.files}).then(function(){sheet(null);say('已交给系统保存 '+prep.files.length+' 张');})
+        .catch(function(e){if(e&&e.name==='AbortError')return;say('没能打开分享菜单，改用「逐张下载」',true);});
+    });
+    $('mEach').addEventListener('click',function(){
+      var f=prep.files;if(!f)return;var i=0;sheet(null);
+      (function next(){if(i>=f.length){say('已依次下载 '+f.length+' 张');return;}say('正在下载第 '+(i+1)+' / '+f.length+' 张…');save(f[i],f[i].name);i++;setTimeout(next,800);})();
+    });
+    $('mZip').addEventListener('click',function(){
+      var f=prep.files;if(!f)return;
+      Promise.all(f.map(function(x){return x.arrayBuffer().then(function(ab){return {name:x.name,data:new Uint8Array(ab)};});})).then(function(files){
+        var z=makeZip(files);save(z,'xhs-'+stamp()+'-'+S.exp+'.zip');sheet(null);say('已打包 '+files.length+' 张，共 '+sizeTxt(z.size));});
+    });
+
+    /* 放大查看：左右滑翻页 */
+    var tx=null;
+    $('zoom').addEventListener('touchstart',function(e){tx=e.touches.length===1?e.touches[0].clientX:null;},{passive:true});
+    $('zoom').addEventListener('touchend',function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;
+      if(Math.abs(dx)<50)return;if(dx<0&&zi<count()-1)openZoom(zi+1);else if(dx>0&&zi>0)openZoom(zi-1);});
+
+    /* 装到桌面（PWA）：离线缓存 + 安装提示 */
+    if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
+    var standalone=document.documentElement.classList.contains('sa'),installEvt=null;
+    addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEvt=e;$('mInstall').hidden=false;});
+    $('mInstall').addEventListener('click',function(){
+      if(installEvt){installEvt.prompt();installEvt.userChoice.then(function(r){if(r.outcome==='accepted'){say('已添加到桌面');$('mInstall').hidden=true;}installEvt=null;});return;}
+      sheet('mInstallSheet');
+    });
+    $('mInstallOk').addEventListener('click',function(){sheet(null);});
+    if(!standalone){$('mInstall').hidden=false;try{if(!localStorage.getItem('xhs-install-tip')){setTimeout(function(){say('可以放到手机桌面：点右上角「装到桌面」');},2500);localStorage.setItem('xhs-install-tip','1');}}catch(e){}}
+    else $('mInstall').hidden=true;
+  })();
   window.__xhsApi={renderAll:renderAll,S:S,makeZip:makeZip,canvases:canvases,fname:fname,toMarkdown:toMarkdown,parseMarkdown:parseMarkdown,importText:importText,update:update,ready:ready};
 })();
 </script>

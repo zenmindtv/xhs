@@ -1,0 +1,18 @@
+{
+  "name": "小红书排版 · xhs",
+  "short_name": "小红书排版",
+  "description": "把一篇文字排成小红书多图，存到手机相册。手机简版。",
+  "lang": "zh-CN",
+  "id": "/?app",
+  "start_url": "/?app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
